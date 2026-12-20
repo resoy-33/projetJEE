@@ -1,0 +1,425 @@
+@import url("https://rsms.me/inter/inter.css");
+
+:root {
+    /* Couleurs Tabler */
+    --body-bg: #f9fafb;
+    --surface: #ffffff;
+    --surface-tertiary: #f9fafb;
+    --body-color: #1f2937;
+    --secondary: #6b7280;
+    --border: #e5e7eb;
+    --border-translucent: rgba(4, 32, 69, 0.1);
+    --primary: #066fd1;
+    --primary-hover: #0563bc;
+    --primary-lt: rgba(6, 111, 209, 0.1);
+    --green: #2fb344;
+    --green-lt: rgba(47, 179, 68, 0.1);
+    --yellow: #f59f00;
+    --yellow-lt: rgba(245, 159, 0, 0.1);
+    --red: #d63939;
+    --red-lt: rgba(214, 57, 57, 0.1);
+    --gray-lt: rgba(107, 114, 128, 0.1);
+
+    /* Formes */
+    --radius: 6px;
+    --radius-sm: 4px;
+    --radius-lg: 8px;
+    --shadow-card: 0 2px 4px rgba(31, 41, 55, 0.04);
+    --shadow-input: 0 1px 1px rgba(31, 41, 55, 0.03);
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Inter Var", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    font-feature-settings: "cv03", "cv04", "cv11";
+    font-size: 0.875rem;
+    line-height: 1.4285714286;
+    color: var(--body-color);
+    background: var(--body-bg);
+    -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--primary); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+h1, h2, h3 { margin: 0; font-weight: 600; line-height: 1.2; }
+h1 { font-size: 1.25rem; line-height: 1.75rem; }
+h3 { font-size: 1rem; margin-bottom: 0.25rem; }
+
+/* ---------------------------------------------------------------------
+   En-tête (navbar)
+   --------------------------------------------------------------------- */
+.navbar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    min-height: 3.5rem;
+    padding: 0.25rem 1.5rem;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+}
+
+.navbar .marque {
+    margin-right: 1.5rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--body-color);
+}
+.navbar .marque:hover { text-decoration: none; }
+
+.navbar .lien {
+    padding: 0.5rem 0.75rem;
+    color: var(--secondary);
+    border-radius: var(--radius);
+}
+.navbar .lien:hover {
+    color: var(--body-color);
+    background: var(--surface-tertiary);
+    text-decoration: none;
+}
+
+.navbar .droite {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--secondary);
+}
+
+/* ---------------------------------------------------------------------
+   Corps de page
+   --------------------------------------------------------------------- */
+.page {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 1.5rem;
+}
+
+/* Équivalent de .page-header de Tabler */
+.entete-page {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+    min-height: 2.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.sous-titre {
+    color: var(--secondary);
+    font-size: 0.875rem;
+}
+
+/* ---------------------------------------------------------------------
+   Cartes
+   --------------------------------------------------------------------- */
+.carte {
+    background: var(--surface);
+    border: 1px solid var(--border-translucent);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    margin-bottom: 1.5rem;
+}
+
+.carte-entete {
+    padding: 1rem 1.25rem;
+    border-bottom: 1px solid var(--border-translucent);
+    font-size: 1rem;
+    font-weight: 600;
+}
+.carte-entete .sous-titre { font-weight: 400; }
+
+.carte-corps { padding: 1rem 1.25rem; }
+.carte-corps > p:first-child { margin-top: 0; }
+
+/* Les tableaux collent aux bords de la carte (.card-table de Tabler) */
+.carte > table:last-child tr:last-child td:first-child { border-bottom-left-radius: var(--radius-lg); }
+.carte > table:last-child tr:last-child td:last-child { border-bottom-right-radius: var(--radius-lg); }
+
+/* Indicateurs du tableau de bord (cartes « stat » de Tabler) */
+.grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+}
+.grille .carte { margin-bottom: 0; }
+
+/* .subheader de Tabler */
+.indicateur .libelle {
+    font-size: 0.625rem;
+    font-weight: 600;
+    line-height: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--secondary);
+}
+/* .h1 de Tabler */
+.indicateur .valeur {
+    margin-top: 0.5rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 2rem;
+}
+.indicateur .sous-titre { margin-top: 0.25rem; }
+
+/* ---------------------------------------------------------------------
+   Tableaux (.table.card-table de Tabler)
+   --------------------------------------------------------------------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    padding: 0.5rem 1.25rem;
+    text-align: left;
+    font-size: 0.625rem;
+    font-weight: 600;
+    line-height: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    color: var(--secondary);
+    background: var(--surface-tertiary);
+    border-bottom: 1px solid var(--border-translucent);
+}
+
+td {
+    padding: 0.75rem 1.25rem;
+    border-bottom: 1px solid var(--border-translucent);
+    vertical-align: middle;
+}
+
+tr:last-child td { border-bottom: 0; }
+
+td.nombre, th.nombre {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+}
+
+tfoot td {
+    border-top: 1px solid var(--border-translucent);
+    border-bottom: 0;
+    font-weight: 600;
+}
+
+/* ---------------------------------------------------------------------
+   Formulaires (.form-label / .form-control de Tabler)
+   --------------------------------------------------------------------- */
+.formulaire {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem 1.25rem;
+}
+
+.champ label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+}
+
+input[type=text], input[type=email], input[type=password],
+input[type=number], input[type=date], select {
+    display: block;
+    width: 100%;
+    padding: 0.5625rem 1rem;
+    font: inherit;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    color: var(--body-color);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-input);
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+input::placeholder { color: #9ca3af; }
+input:focus, select:focus {
+    outline: 0;
+    border-color: #83b7e8;
+    box-shadow: var(--shadow-input), 0 0 0 0.25rem rgba(6, 111, 209, 0.25);
+}
+
+input[type=checkbox] {
+    width: 1rem;
+    height: 1rem;
+    margin: 0 0.5rem 0 0;
+    vertical-align: -0.1875rem;
+    accent-color: var(--primary);
+}
+
+.ligne-filtres {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+.ligne-filtres .champ { flex: 1; min-width: 180px; max-width: 300px; }
+
+.actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-top: 1rem;
+}
+.entete-page .actions { margin-top: 0; }
+
+form.en-ligne { display: inline; }
+
+/* ---------------------------------------------------------------------
+   Boutons (.btn de Tabler)
+   --------------------------------------------------------------------- */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5625rem 1rem;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+    line-height: 1.25rem;
+    white-space: nowrap;
+    color: var(--body-color);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-input);
+    cursor: pointer;
+    transition: color 0.15s, background-color 0.15s, border-color 0.15s;
+}
+.btn:hover {
+    background: var(--surface-tertiary);
+    border-color: #d1d5db;
+    text-decoration: none;
+}
+
+.btn-primaire {
+    color: #fff;
+    background: var(--primary);
+    border-color: transparent;
+}
+.btn-primaire:hover {
+    color: #fff;
+    background: var(--primary-hover);
+    border-color: transparent;
+}
+
+.btn-danger { color: var(--red); }
+.btn-danger:hover {
+    color: #fff;
+    background: var(--red);
+    border-color: transparent;
+}
+
+/* .btn-sm */
+.btn-petit {
+    padding: 0.3125rem 0.5rem;
+    font-size: 0.75rem;
+    line-height: 1rem;
+    border-radius: var(--radius-sm);
+}
+
+/* ---------------------------------------------------------------------
+   Alertes (.alert de Tabler)
+   --------------------------------------------------------------------- */
+.alerte {
+    padding: 0.75rem 1rem;
+    margin-bottom: 1rem;
+    border: 1px solid;
+    border-radius: var(--radius);
+}
+.alerte-erreur {
+    color: #b02f2f;
+    background: var(--red-lt);
+    border-color: rgba(214, 57, 57, 0.25);
+}
+.alerte-info {
+    color: #0559a8;
+    background: var(--primary-lt);
+    border-color: rgba(6, 111, 209, 0.25);
+}
+
+/* ---------------------------------------------------------------------
+   Badges (.badge + couleurs « -lt » de Tabler)
+   --------------------------------------------------------------------- */
+.badge {
+    display: inline-block;
+    padding: 0.25em 0.5em;
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    vertical-align: middle;
+    border-radius: var(--radius-sm);
+    color: var(--secondary);
+    background: var(--gray-lt);
+}
+
+.badge.VALIDEE, .badge.EMIS, .badge.NON_REGLEE {
+    color: var(--primary);
+    background: var(--primary-lt);
+}
+.badge.PARTIELLEMENT_LIVREE, .badge.PARTIELLEMENT_REGLEE {
+    color: #c27d00;
+    background: var(--yellow-lt);
+}
+.badge.LIVREE, .badge.FACTURE, .badge.REGLEE, .badge.actif {
+    color: #26903a;
+    background: var(--green-lt);
+}
+.badge.ANNULEE, .badge.ANNULE, .badge.inactif {
+    color: var(--red);
+    background: var(--red-lt);
+}
+
+h1 .badge { margin-left: 0.5rem; }
+
+/* ---------------------------------------------------------------------
+   Page de connexion (page « Sign in » de Tabler)
+   --------------------------------------------------------------------- */
+.connexion {
+    max-width: 26rem;
+    margin: 0 auto;
+    padding: 4rem 1rem;
+}
+.connexion h1 {
+    margin-bottom: 2rem;
+    font-size: 1.5rem;
+    text-align: center;
+}
+.connexion .carte {
+    border-radius: var(--radius-lg);
+    box-shadow: 0 2px 4px rgba(31, 41, 55, 0.04), 0 8px 24px rgba(31, 41, 55, 0.04);
+}
+.connexion .carte-corps { padding: 2rem; }
+.connexion .champ { margin-bottom: 1rem; }
+.connexion .btn { width: 100%; margin-top: 0.5rem; }
+
+/* ---------------------------------------------------------------------
+   Pied de page (.footer de Tabler)
+   --------------------------------------------------------------------- */
+footer {
+    padding: 2rem 0;
+    text-align: center;
+    font-size: 0.875rem;
+    color: var(--secondary);
+    border-top: 1px solid var(--border);
+}
+
+/* ---------------------------------------------------------------------
+   Petits écrans
+   --------------------------------------------------------------------- */
+@media (max-width: 768px) {
+    .navbar { padding: 0.5rem 1rem; }
+    .navbar .droite { width: 100%; margin: 0.5rem 0 0; }
+    .page { padding: 1rem; }
+    th, td { padding-left: 0.75rem; padding-right: 0.75rem; }
+}
+
+
